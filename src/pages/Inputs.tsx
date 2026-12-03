@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { defaultInputs } from '../engine/defaults.ts';
 import { runFeasibility } from '../engine/feasibility.ts';
 import type { AssetRow, CaseName, EvidenceTag, FeasibilityInputs } from '../engine/types.ts';
-import { Kpi, NumIn, TAG_NAMES, useToast } from '../components/ui.tsx';
+import { Kpi, NumIn, TAG_NAMES, useToast, Info } from '../components/ui.tsx';
 import { num, pct, qar } from '../lib/format.ts';
 import { lastIssued } from '../lib/model.ts';
 import { countTags } from '../lib/report.ts';
@@ -92,11 +92,8 @@ export function InputsPage() {
 
   return (
     <>
-      <h1>Intake and data: every input carries its evidence</h1>
-      <p className="lead">
-        Enter the site and the scheme. Each input is tagged as given by the client, sourced from public data, or our estimate. The model recalculates as you type; save a version when the inputs are ready.
-        {ref && ` Changes made after an issued version are saved as a new version; if the conclusion flips, it is held for review.`}
-      </p>
+      <h1>Intake and data: every input carries its evidence <Info>Enter the site and the scheme. Each input is tagged as given by the client, sourced from public data, or our estimate. The model recalculates as you type; save a version when the inputs are ready.
+        {ref && ` Changes made after an issued version are saved as a new version; if the conclusion flips, it is held for review.`}</Info></h1>
 
       <div className="kpis" style={{ position: 'sticky', top: 58, zIndex: 3, background: 'var(--bg)', paddingBlock: 8 }}>
         <Kpi label="Unlevered IRR after tax" value={pct(r.irr)} sub={`hurdle ${pct(inp.shared.discountRate, 0)}`} tone={(r.irr ?? -1) >= inp.shared.discountRate ? 'up' : 'dn'} />

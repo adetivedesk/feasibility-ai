@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { runFeasibility } from '../engine/feasibility.ts';
 import { runValuation } from '../engine/valuation.ts';
-import { useToast } from '../components/ui.tsx';
+import { useToast, Info } from '../components/ui.tsx';
 import { dateStr, pct, qar } from '../lib/format.ts';
 import { latest, projectStage, STAGE_NAMES, type AppState, type Pilot } from '../lib/model.ts';
 import { useStore } from '../lib/store.tsx';
@@ -28,10 +28,7 @@ export function Portfolio() {
 
   return (
     <div className="wrap">
-      <h1>One record per project, from the first study to the final sale</h1>
-      <p className="lead">
-        Stage 1 produces a checked feasibility study in 10 working days. Stage 2 keeps the project live as inputs change. Stage 3 keeps the numbers working after handover. Every run is saved as a version.
-      </p>
+      <h1>One record per project, from the first study to the final sale <Info>Stage 1 produces a checked feasibility study in 10 working days. Stage 2 keeps the project live as inputs change. Stage 3 keeps the numbers working after handover. Every run is saved as a version.</Info></h1>
 
       <div className="stages">
         {[
@@ -114,8 +111,7 @@ export function Portfolio() {
         </table>
       </div>
 
-      <h2>Pilot gates: each stage is built only if the one before works</h2>
-      <p className="lead">From the business plan. Counts you enter are saved in this browser; “clients who came back” is counted from the projects.</p>
+      <h2>Pilot gates: each stage is built only if the one before works <Info>From the business plan. Counts you enter are saved in this browser; “clients who came back” is counted from the projects.</Info></h2>
       <div className="grid2">
         <div className="card">
           <table>

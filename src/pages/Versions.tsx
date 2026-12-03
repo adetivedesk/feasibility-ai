@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { runFeasibility, sensitivity } from '../engine/feasibility.ts';
 import type { FeasibilityInputs } from '../engine/types.ts';
-import { StatusChip } from '../components/ui.tsx';
+import { StatusChip, Info } from '../components/ui.tsx';
 import { dateTime, pct, qar } from '../lib/format.ts';
 import type { Project, Version } from '../lib/model.ts';
 import { buildSlides, viable } from '../lib/report.ts';
@@ -53,8 +53,7 @@ export function VersionsPage() {
 
   return (
     <>
-      <h1>Versions and compare: every change is kept</h1>
-      <p className="lead">Each model run is a version with its inputs, results and report text. Compare any two to see what moved. A version whose conclusion flipped is held until a person reviews it.</p>
+      <h1>Versions and compare: every change is kept <Info>Each model run is a version with its inputs, results and report text. Compare any two to see what moved. A version whose conclusion flipped is held until a person reviews it.</Info></h1>
       <div className="scroll">
         <table>
           <thead>

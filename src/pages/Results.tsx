@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { runFeasibility, sensitivity } from '../engine/feasibility.ts';
-import { Bars, CashChart, Heat, Kpi, StatusChip } from '../components/ui.tsx';
+import { Bars, CashChart, Heat, Kpi, StatusChip, Info } from '../components/ui.tsx';
 import { dateTime, monthDate, mult, num, pct, qar } from '../lib/format.ts';
 import { viable } from '../lib/report.ts';
 import { useStore } from '../lib/store.tsx';
@@ -29,11 +29,7 @@ export function ResultsPage() {
       <div className="row between">
         <div>
           <h1>
-            {ok ? 'The scheme clears the hurdle and supports the land price' : 'At these inputs the scheme does not support the land price'}
-          </h1>
-          <p className="lead" style={{ marginBottom: 8 }}>
-            Version {v.n} · {v.label} · {inp.selectedCase} case · saved {dateTime(v.createdAt)} by {v.by}
-          </p>
+            {ok ? 'The scheme clears the hurdle and supports the land price' : 'At these inputs the scheme does not support the land price'} <Info>Version {v.n} · {v.label} · {inp.selectedCase} case · saved {dateTime(v.createdAt)} by {v.by}</Info></h1>
         </div>
         <div className="row">
           <label htmlFor="vsel" style={{ margin: 0 }}>

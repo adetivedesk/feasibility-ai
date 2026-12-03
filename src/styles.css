@@ -122,3 +122,10 @@ details summary{cursor:pointer;font-weight:600;margin:6px 0}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;padding:8px 10px;align-items:center}.brand{border:0;padding:0 8px 0 0;margin:0}.brand small,.side .ph,.side .gate,.side .pname{display:none}.side a.nl{flex:none;white-space:nowrap}.grid2,.grid3,.stages{grid-template-columns:minmax(0,1fr)}.stages>div{border-right:0;border-bottom:1px solid var(--line)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.barrow{grid-template-columns:6em minmax(0,1fr) 6.5em}}
 @media print{.side,.top,.noprint{display:none!important}.app{display:block}.wrap{padding:0}.slide{break-inside:avoid;margin-bottom:12px;border:1px solid #ccc}.card{border:0}}
+
+.info{position:relative;display:inline-block;vertical-align:middle;margin-left:8px;line-height:1}
+.info>button{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--mute);background:transparent;color:var(--mute);font:italic 700 13px/1 Georgia,serif;cursor:pointer;padding:0;display:inline-grid;place-items:center}
+.info>button:hover,.info>button:focus-visible,.info.open>button{border-color:var(--m);color:#fff;background:var(--m);outline:none}
+.info .tip{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:20;width:min(420px,80vw);padding:10px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.25);font-family:inherit;font-size:14px;font-weight:400;font-style:normal;line-height:1.45;letter-spacing:0;color:var(--ink);text-wrap:pretty}
+.info:hover .tip,.info:focus-within .tip,.info.open .tip{display:block}
+@media print{.info{display:none}}

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { uid } from '../engine/defaults.ts';
-import { StatusChip, useToast } from '../components/ui.tsx';
+import { StatusChip, useToast, Info } from '../components/ui.tsx';
 import { dateTime } from '../lib/format.ts';
 import { useStore } from '../lib/store.tsx';
 
@@ -17,8 +17,7 @@ export function SharePage() {
 
   return (
     <>
-      <h1>Lock and share: freeze one version for a lender, board or signer</h1>
-      <p className="lead">A locked version never changes. Any later edit makes a new version. Readers get a read-only view of exactly what was locked, and every share is logged.</p>
+      <h1>Lock and share: freeze one version for a lender, board or signer <Info>A locked version never changes. Any later edit makes a new version. Readers get a read-only view of exactly what was locked, and every share is logged.</Info></h1>
       <div className="grid2">
         <div className="card">
           <label htmlFor="lv">Version</label>

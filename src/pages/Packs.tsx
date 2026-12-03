@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { runFeasibility } from '../engine/feasibility.ts';
 import { runValuation } from '../engine/valuation.ts';
-import { NumIn } from '../components/ui.tsx';
+import { NumIn, Info } from '../components/ui.tsx';
 import { dateStr, pct, qar } from '../lib/format.ts';
 import { lastIssued } from '../lib/model.ts';
 import { useStore } from '../lib/store.tsx';
@@ -31,8 +31,7 @@ export function PacksPage() {
 
   return (
     <>
-      <h1>Investor and lender packs: views of the same record</h1>
-      <p className="lead">Each pack is produced from the current asset record, not rebuilt. Lock a version on the Lock & share page before sending it to a bank or fund.</p>
+      <h1>Investor and lender packs: views of the same record <Info>Each pack is produced from the current asset record, not rebuilt. Lock a version on the Lock & share page before sending it to a bank or fund.</Info></h1>
       <div className="tabs noprint">
         <button className={view === 'investor' ? 'on' : ''} onClick={() => setView('investor')}>
           Investor update

@@ -4,7 +4,7 @@ import { defaultValuationCases, uid } from '../engine/defaults.ts';
 import { runFeasibility } from '../engine/feasibility.ts';
 import type { CaseName, RentRollRow, ValuationCase, ValuationInputs } from '../engine/types.ts';
 import { runValuation } from '../engine/valuation.ts';
-import { Kpi, NumIn, StatusChip, useToast } from '../components/ui.tsx';
+import { Kpi, NumIn, StatusChip, useToast, Info } from '../components/ui.tsx';
 import { dateStr, num, pct, qar } from '../lib/format.ts';
 import { lastIssued, type AssetState } from '../lib/model.ts';
 import { useStore } from '../lib/store.tsx';
@@ -51,8 +51,7 @@ export function AssetPage() {
     const holds = v?.inputs ? v.inputs.assets.filter((x) => x.include && x.units > 0 && x.strategy === 'Hold') : [];
     return (
       <>
-        <h1>After handover: start the asset record</h1>
-        <p className="lead">When the project completes, the same record switches from build costs to actual rents and costs. Hold rows from the last issued version seed the rent roll; replace them with the signed leases.</p>
+        <h1>After handover: start the asset record <Info>When the project completes, the same record switches from build costs to actual rents and costs. Hold rows from the last issued version seed the rent roll; replace them with the signed leases.</Info></h1>
         <div className="card">
           {holds.length ? (
             <p style={{ marginTop: 0 }}>Hold rows found in v{v!.n}: {holds.map((h) => `${h.type} (${num(h.units)})`).join(', ')}.</p>
@@ -92,10 +91,7 @@ export function AssetPage() {
 
   return (
     <>
-      <h1>Asset record: the numbers keep working after handover</h1>
-      <p className="lead">
-        {a.name}, {a.location}. Income valuation from the rent roll, the same method as the workbook’s Built Asset Valuation sheet. Updates are marked indicative, for the owner’s decisions; a registered valuer signs a formal one when a fund or bank needs it.
-      </p>
+      <h1>Asset record: the numbers keep working after handover <Info>{a.name}, {a.location}. Income valuation from the rent roll, the same method as the workbook’s Built Asset Valuation sheet. Updates are marked indicative, for the owner’s decisions; a registered valuer signs a formal one when a fund or bank needs it.</Info></h1>
       <div className="kpis">
         <Kpi label={`Indicative value, ${a.caseName} case`} value={qar(cur.rounded, inp.currency)} sub={prevVal ? `${cur.rounded >= prevVal.rounded ? '+' : '−'}${qar(Math.abs(cur.rounded - prevVal.rounded), inp.currency)} vs last issued` : undefined} tone={prevVal ? (cur.rounded >= prevVal.rounded ? 'up' : 'dn') : undefined} />
         <Kpi label="Year 1 net operating income" value={qar(cur.year1Noi, inp.currency)} sub={a.plan.noi ? `plan ${qar(a.plan.noi, inp.currency)}` : undefined} tone={a.plan.noi ? (cur.year1Noi >= a.plan.noi ? 'up' : 'dn') : undefined} />

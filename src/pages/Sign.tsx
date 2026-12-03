@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { uid } from '../engine/defaults.ts';
-import { NumIn, StatusChip, useToast } from '../components/ui.tsx';
+import { NumIn, StatusChip, useToast, Info } from '../components/ui.tsx';
 import { dateTime, qar } from '../lib/format.ts';
 import { useStore } from '../lib/store.tsx';
 
@@ -22,8 +22,7 @@ export function SignPage() {
 
   return (
     <>
-      <h1>Signature: optional, and the signer sets the fee</h1>
-      <p className="lead">We never sign valuations, so selling the platform never clashes with valuing the same asset. A registered, independent valuer forms their own opinion on one locked version; the signature is saved on that version.</p>
+      <h1>Signature: optional, and the signer sets the fee <Info>We never sign valuations, so selling the platform never clashes with valuing the same asset. A registered, independent valuer forms their own opinion on one locked version; the signature is saved on that version.</Info></h1>
       <div className="flow">
         {['Lock a version', 'Pick a signer', 'Signer checks and quotes', 'Signature saved on the version'].map((s, i) => (
           <div key={s}>

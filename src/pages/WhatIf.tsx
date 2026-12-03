@@ -6,6 +6,7 @@ import { pct, qar } from '../lib/format.ts';
 import { lastIssued, latest } from '../lib/model.ts';
 import { viable } from '../lib/report.ts';
 import { useStore } from '../lib/store.tsx';
+import { Info } from '../components/ui.tsx';
 
 interface Msg {
   user?: boolean;
@@ -92,10 +93,7 @@ export function WhatIfPage() {
 
   return (
     <>
-      <h1>What-if: ask in plain words, the model answers</h1>
-      <p className="lead">
-        The assistant may only change named inputs. The model recalculates, the checks run again, and every answer is saved as a version. If the conclusion flips, the version is held for review. Answers are measured against v{base.n} ({base.label}).
-      </p>
+      <h1>What-if: ask in plain words, the model answers <Info>The assistant may only change named inputs. The model recalculates, the checks run again, and every answer is saved as a version. If the conclusion flips, the version is held for review. Answers are measured against v{base.n} ({base.label}).</Info></h1>
       <div className="grid2">
         <div className="card">
           <div className="chat" aria-live="polite">

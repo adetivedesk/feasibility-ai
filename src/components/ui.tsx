@@ -10,6 +10,21 @@ export function Tag({ tag }: { tag: EvidenceTag }) {
   return <span className={`tag t-${tag}`}>{TAG_NAMES[tag]}</span>;
 }
 
+// Page explanation behind an "i" icon: shows on hover, keyboard focus or tap.
+export function Info({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <span className={`info ${open ? 'open' : ''}`} onMouseLeave={() => setOpen(false)}>
+      <button type="button" aria-label="About this section" aria-expanded={open} onClick={() => setOpen((o) => !o)} onBlur={() => setOpen(false)}>
+        i
+      </button>
+      <span className="tip" role="tooltip">
+        {children}
+      </span>
+    </span>
+  );
+}
+
 export function Kpi({ label, value, sub, tone }: { label: string; value: ReactNode; sub?: ReactNode; tone?: 'up' | 'dn' }) {
   return (
     <div className="kpi">

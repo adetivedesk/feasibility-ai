@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { runFeasibility, sensitivity } from '../engine/feasibility.ts';
 import type { FeasibilityResult } from '../engine/types.ts';
-import { Bars, CashChart, Heat, StatusChip, useToast } from '../components/ui.tsx';
+import { Bars, CashChart, Heat, StatusChip, useToast, Info } from '../components/ui.tsx';
 import { dateStr, pct, qar } from '../lib/format.ts';
 import type { ReportState } from '../lib/model.ts';
 import { buildSlides, checkReport, countTags, PART_NAMES, preIssueChecks, type Part, type Slide } from '../lib/report.ts';
@@ -50,10 +50,7 @@ export function ReportPage() {
 
   return (
     <>
-      <h1>Report and review: AI drafts the words, the model supplies every number</h1>
-      <p className="lead">
-        The report follows the house spine: front matter, then parts A to H. Figures are linked to version {v.n}. Analyst notes are checked: a number that does not trace to the model or the input record is blocked unless it carries a source.
-      </p>
+      <h1>Report and review: AI drafts the words, the model supplies every number <Info>The report follows the house spine: front matter, then parts A to H. Figures are linked to version {v.n}. Analyst notes are checked: a number that does not trace to the model or the input record is blocked unless it carries a source.</Info></h1>
 
       <div className="flow">
         {['Drafted', 'Checker clear', 'Reviewed by a person', 'Issued to client'].map((s, i) => {
